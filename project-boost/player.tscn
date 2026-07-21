@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://b5vvcmle4nqtm"]
+
+[ext_resource type="Script" uid="uid://c3gel4vrab8g3" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://jfwajmrh6ca7" path="res://success_particles.tscn" id="2_1jxqw"]
+[ext_resource type="PackedScene" uid="uid://dcecb8hw7dbrv" path="res://explosion_particles.tscn" id="2_2hs0m"]
+[ext_resource type="AudioStream" uid="uid://jp3juhl8viw2" path="res://explosion_sound.mp3" id="2_onrkg"]
+[ext_resource type="PackedScene" uid="uid://ux6ivcx1ovdp" path="res://booster_particles.tscn" id="2_sweqy"]
+[ext_resource type="AudioStream" uid="uid://dkq88u8a5f4gw" path="res://succes_sound.mp3" id="3_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://bup1b6jp2kfvr" path="res://engine_thrust_sound.mp3" id="4_hqtel"]
+[ext_resource type="Material" uid="uid://cwnnsm0pd0pkm" path="res://ship_cockpit.tres" id="8_n7ghd"]
+[ext_resource type="Material" uid="uid://ds84pmye4ltmn" path="res://ship_midriff.tres" id="9_nvl01"]
+[ext_resource type="Material" uid="uid://bqfy2tcyyfx2" path="res://booster.tres" id="10_ivps1"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tcxgg"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_782ln"]
+material = ExtResource("8_n7ghd")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tnvh1"]
+albedo_color = Color(0.80183655, 0.665967, 1.1551381e-06, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tcxgg"]
+material = SubResource("StandardMaterial3D_tnvh1")
+top_radius = 0.0
+bottom_radius = 0.2
+height = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mdbxp"]
+material = ExtResource("9_nvl01")
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.25
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1jxqw"]
+material = ExtResource("10_ivps1")
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_tcxgg"]
+material = ExtResource("9_nvl01")
+size = Vector3(0.2, 0.5135986, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7p7xy"]
+material = ExtResource("10_ivps1")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.3
+
+[sub_resource type="TorusMesh" id="TorusMesh_tcxgg"]
+material = ExtResource("9_nvl01")
+inner_radius = 0.45
+outer_radius = 0.55
+
+[node name="Player" type="RigidBody3D" unique_id=916919768]
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+contact_monitor = true
+max_contacts_reported = 10
+linear_damp = 1.0
+angular_damp = 3.0
+script = ExtResource("1_4flbx")
+
+[node name="SuccessParticles" parent="." unique_id=624939423 instance=ExtResource("2_1jxqw")]
+
+[node name="ExplosionParticles" parent="." unique_id=552397144 instance=ExtResource("2_2hs0m")]
+
+[node name="BoosterParticles" parent="." unique_id=1496707049 instance=ExtResource("2_sweqy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.005862, 0)
+
+[node name="BoosterParticles_left" parent="." unique_id=553477123 instance=ExtResource("2_sweqy")]
+transform = Transform3D(0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 0, 1, -0.54587007, -0.80374146, 0)
+
+[node name="BoosterParticles_right" parent="." unique_id=1911333839 instance=ExtResource("2_sweqy")]
+transform = Transform3D(0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0, 1, 0.54, -0.8, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=160413708]
+shape = SubResource("CylinderShape3D_tcxgg")
+
+[node name="ExplosionSound" type="AudioStreamPlayer" parent="." unique_id=838179331]
+stream = ExtResource("2_onrkg")
+
+[node name="SuccessSound" type="AudioStreamPlayer" parent="." unique_id=1639885921]
+stream = ExtResource("3_i3pqv")
+
+[node name="EngineSound" type="AudioStreamPlayer3D" parent="." unique_id=939499058]
+stream = ExtResource("4_hqtel")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=509427941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0001449287, -0.24634814, -0.0013124943)
+mesh = SubResource("CylinderMesh_782ln")
+
+[node name="COCKpit" type="MeshInstance3D" parent="Body" unique_id=1059056495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CylinderMesh_tcxgg")
+
+[node name="Midriff" type="MeshInstance3D" parent="Body" unique_id=137404589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1838069, 0)
+mesh = SubResource("CylinderMesh_mdbxp")
+
+[node name="Thruster" type="MeshInstance3D" parent="Body" unique_id=2058754681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+mesh = SubResource("CylinderMesh_1jxqw")
+
+[node name="leftArm" type="MeshInstance3D" parent="Body" unique_id=1312923578]
+transform = Transform3D(0.54921585, -0.8356805, 0, 0.8356805, 0.54921585, 0, 0, 0, 1, 0.3113571, -0.1600973, 0)
+mesh = SubResource("BoxMesh_tcxgg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/leftArm" unique_id=1436433572]
+transform = Transform3D(0.7860949, 0.618106, 0, -0.618106, 0.7860949, 0, 0, 0, 1, -0.09180842, -0.2674331, 0)
+mesh = SubResource("CylinderMesh_7p7xy")
+
+[node name="leftArm2" type="MeshInstance3D" parent="Body" unique_id=137531344]
+transform = Transform3D(-0.5490228, 0.8358073, -8.742278e-08, 0.8358073, 0.5490228, 0, 4.7997098e-08, -7.30686e-08, -1, -0.311, -0.16, 0)
+mesh = SubResource("BoxMesh_tcxgg")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Body/leftArm2" unique_id=805497921]
+transform = Transform3D(0.7860948, 0.61810607, 0, -0.61810607, 0.7860948, 0, 0, 0, 1, -0.09180842, -0.26743314, 0)
+mesh = SubResource("CylinderMesh_7p7xy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=1877536971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36863786, 0)
+mesh = SubResource("TorusMesh_tcxgg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
