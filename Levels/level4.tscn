@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://db1v3dhdbr3lm"]
+
+[ext_resource type="Script" uid="uid://b77oxg20w82ae" path="res://Scripts/landpad.gd" id="1_n1e7r"]
+[ext_resource type="PackedScene" uid="uid://b5vvcmle4nqtm" path="res://Scenes/player.tscn" id="2_h14kk"]
+[ext_resource type="PackedScene" uid="uid://cxac7qxu2c8y5" path="res://Scenes/moving_hazard.tscn" id="3_lfit2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tcxgg"]
+albedo_color = Color(0.37367195, 0.20250732, 0.069934756, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_782ln"]
+albedo_color = Color(0, 0.5466873, 0.9842083, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7p7xy"]
+albedo_color = Color(0.32784095, 0.61046267, 0, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gmhuy"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_g1tnb"]
+sky_material = SubResource("ProceduralSkyMaterial_gmhuy")
+
+[sub_resource type="Environment" id="Environment_pklw6"]
+background_mode = 1
+background_color = Color(0.2, 0.106233336, 0.0059999945, 1)
+sky = SubResource("Sky_g1tnb")
+ambient_light_source = 3
+
+[node name="Level" type="Node3D" unique_id=861080615]
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=5232082 groups=["Floor"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, 0)
+use_collision = true
+size = Vector3(30, 8, 5)
+material = SubResource("StandardMaterial3D_tcxgg")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Floor" unique_id=937853292]
+transform = Transform3D(0.9620211, -0.27297485, 0, 0.27297485, 0.9620211, 0, 0, 0, 1, -14.183328, 5.851334, 0)
+size = Vector3(4, 10, 4)
+material = SubResource("StandardMaterial3D_tcxgg")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Floor" unique_id=371745887]
+transform = Transform3D(0.8637897, 0.5038527, 0, -0.5038527, 0.8637897, 0, 0, 0, 1, -14.914029, 11.915814, 0)
+size = Vector3(4, 10, 4)
+material = SubResource("StandardMaterial3D_tcxgg")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Floor" unique_id=748888810]
+transform = Transform3D(-0.07185736, 0.99741495, 0, -0.99741495, -0.07185736, 0, 0, 0, 1, -9.248733, 15.501659, -0.04962921)
+size = Vector3(4, 10, 4)
+material = SubResource("StandardMaterial3D_tcxgg")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Floor" unique_id=2115938375]
+transform = Transform3D(-0.0034669787, 0.99999404, 0, -0.99999404, -0.0034669787, 0, 0, 0, 1, 0.022270918, 15.106844, -0.04962921)
+size = Vector3(4, 10, 4)
+material = SubResource("StandardMaterial3D_tcxgg")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Floor" unique_id=68161283]
+transform = Transform3D(-0.27345842, 0.96188384, 0, -0.96188384, -0.27345842, 0, 0, 0, 1, 8.466794, 13.716242, -0.04962921)
+size = Vector3(4, 10, 4)
+material = SubResource("StandardMaterial3D_tcxgg")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Floor" unique_id=760563979]
+transform = Transform3D(-0.98285514, 0.18437967, 0, -0.18437967, -0.98285514, 0, 0, 0, 1, 13.586033, 8.506645, -0.04962921)
+size = Vector3(4, 10, 4)
+material = SubResource("StandardMaterial3D_tcxgg")
+
+[node name="Launchpad" type="CSGBox3D" parent="." unique_id=578590483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.2, 0)
+use_collision = true
+size = Vector3(2, 0.5, 2)
+material = SubResource("StandardMaterial3D_782ln")
+
+[node name="Landpad" type="CSGBox3D" parent="." unique_id=1357309409 groups=["Goal"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.2, 0)
+use_collision = true
+size = Vector3(2, 0.5, 2)
+material = SubResource("StandardMaterial3D_7p7xy")
+script = ExtResource("1_n1e7r")
+file_path = "uid://begqdd10acml3"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=169373824]
+transform = Transform3D(1, 0, 0, 0, 0.97814757, 0.20791169, 0, -0.20791169, 0.97814757, 0, 4.427, 9.85)
+
+[node name="Player" parent="." unique_id=951092408 instance=ExtResource("2_h14kk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.4, 0)
+
+[node name="AnimatableBody3D" parent="." unique_id=1555551343 groups=["Floor"] instance=ExtResource("3_lfit2")]
+destination = Vector3(0, 5, 0)
+duration = 2.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=570477740]
+environment = SubResource("Environment_pklw6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=276078746]
+transform = Transform3D(0.9536596, -0.25902614, 0.15309826, 0.098523386, 0.7495938, 0.6545246, -0.2843005, -0.60910994, 0.7403773, 0, 2.7517843, 0)
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1393448440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.7711525, 0)
+light_energy = 0.5
+omni_range = 12.0
+omni_attenuation = 0.0

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cxac7qxu2c8y5"]
+
+[ext_resource type="Script" uid="uid://cqwyorpmrs718" path="res://Scripts/moving_hazard.gd" id="1_qmekp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_782ln"]
+albedo_color = Color(0.97453636, 1.6364455e-06, 0.5769861, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tcxgg"]
+material = SubResource("StandardMaterial3D_782ln")
+size = Vector3(3, 3, 3)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_5tffm"]
+data = PackedVector3Array(-1.5, 1.5, 1.5, 1.5, 1.5, 1.5, -1.5, -1.5, 1.5, 1.5, 1.5, 1.5, 1.5, -1.5, 1.5, -1.5, -1.5, 1.5, 1.5, 1.5, -1.5, -1.5, 1.5, -1.5, 1.5, -1.5, -1.5, -1.5, 1.5, -1.5, -1.5, -1.5, -1.5, 1.5, -1.5, -1.5, 1.5, 1.5, 1.5, 1.5, 1.5, -1.5, 1.5, -1.5, 1.5, 1.5, 1.5, -1.5, 1.5, -1.5, -1.5, 1.5, -1.5, 1.5, -1.5, 1.5, -1.5, -1.5, 1.5, 1.5, -1.5, -1.5, -1.5, -1.5, 1.5, 1.5, -1.5, -1.5, 1.5, -1.5, -1.5, -1.5, 1.5, 1.5, 1.5, -1.5, 1.5, 1.5, 1.5, 1.5, -1.5, -1.5, 1.5, 1.5, -1.5, 1.5, -1.5, 1.5, 1.5, -1.5, -1.5, -1.5, 1.5, 1.5, -1.5, 1.5, -1.5, -1.5, -1.5, 1.5, -1.5, 1.5, 1.5, -1.5, -1.5, -1.5, -1.5, -1.5)
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" unique_id=1555551343]
+script = ExtResource("1_qmekp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=259175096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_tcxgg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1883767194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("ConcavePolygonShape3D_5tffm")
